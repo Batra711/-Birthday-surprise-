@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A Little Birthday Surprise ♡</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#30283a}
+body{background:linear-gradient(135deg,#fff4f8,#f2efff,#edfaff);overflow-x:hidden}
+.page{min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px 14px;position:relative;overflow:hidden}
+.page.active{display:flex;animation:pageIn .65s ease}
+.card{width:min(94vw,540px);padding:30px 22px;text-align:center;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.8);border-radius:32px;box-shadow:0 18px 60px rgba(70,50,90,.13);position:relative;z-index:4}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.1;margin:8px 0 14px}
+h2{font-size:30px;margin:8px 0 12px}
+p{font-size:17px;line-height:1.65;margin:9px 0}
+.muted{font-size:14px;opacity:.65}
+.btn{padding:13px 25px;border-radius:999px;background:#30283a;color:white;margin:9px 4px;box-shadow:0 7px 18px rgba(48,40,58,.12);transition:.2s}
+.btn:active{transform:scale(.96)}
+.alt{background:#f1edf5;color:#30283a}
+.icon{font-size:70px;animation:float 2.4s ease-in-out infinite}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}
+
+/* floating decorations */
+.balloon{position:absolute;font-size:42px;z-index:2;animation:balloon 4.5s ease-in-out infinite}
+.b1{left:5%;top:10%}.b2{right:6%;top:16%;animation-delay:1s}
+.b3{left:9%;bottom:13%;animation-delay:2s}.b4{right:8%;bottom:10%;animation-delay:.7s}
+@keyframes balloon{50%{transform:translateY(-20px) rotate(6deg)}}
+.star{position:absolute;font-size:25px;animation:twinkle 1.8s ease-in-out infinite}
+.s1{left:18%;top:19%}.s2{right:18%;top:30%;animation-delay:.5s}.s3{left:20%;bottom:23%;animation-delay:1s}.s4{right:20%;bottom:20%;animation-delay:1.4s}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.7)}}
+
+/* puppy */
+.puppy{font-size:104px;animation:puppy 1.4s ease-in-out infinite;display:inline-block}
+@keyframes puppy{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.heartrow{font-size:25px;letter-spacing:8px;animation:heartFloat 2s ease-in-out infinite}
+@keyframes heartFloat{50%{transform:translateY(-7px)}}
+
+/* cake */
+.cakeStage{height:250px;position:relative;margin:5px auto}
+.cake{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);width:230px;height:120px}
+.layer{position:absolute;border-radius:18px 18px 12px 12px}
+.base{bottom:0;left:0;width:230px;height:58px;background:#e2c7ff}
+.top{bottom:48px;left:12px;width:206px;height:50px;background:#ffdbe9}
+.icing{position:absolute;left:20px;bottom:79px;width:190px;height:24px;border-radius:50%;background:#fff}
+.candle{position:absolute;bottom:91px;width:14px;height:46px;background:#ffabc9;border-radius:5px;z-index:2}
+.c1{left:72px}.c2{left:108px}.c3{left:144px}
+.flame{position:absolute;top:-25px;left:-3px;font-size:22px;animation:flicker .3s infinite alternate}
+@keyframes flicker{to{transform:scale(1.15) rotate(4deg)}}
+.off .flame{opacity:0}
+.off .candle:after{content:"♡";position:absolute;top:-23px;left:-2px;font-size:18px;color:#d6a1c8}
+
+/* note */
+.note{background:#fff8fc;border-radius:23px;padding:21px;text-align:left;margin-top:16px;border:1px solid #f4e3ee}
+.noteTitle{text-align:center;font-size:21px;font-weight:700}
+
+/* final */
+.finalHeart{font-size:90px;animation:heart 1.5s ease-in-out infinite}
+@keyframes heart{50%{transform:scale(1.12)}}
+.choice{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- reusable decorations -->
+<script>
+function decorations(){
+  return `<div class="balloon b1">🎈</div><div class="balloon b2">🎈</div>
+  <div class="balloon b3">🎈</div><div class="balloon b4">🎈</div>
+  <div class="star s1">✨</div><div class="star s2">✦</div>
+  <div class="star s3">✨</div><div class="star s4">✧</div>`;
+}
+</script>
+
+<section class="page active" id="p1">
+<script>document.write(decorations())</script>
+<div class="card">
+  <div class="icon">🎀</div>
+  <h1>Hey Amaira</h1>
+  <p>I made a little surprise for you. 🥰</p>
+  <p class="muted">Just a tiny birthday thing... with a few surprises along the way. ✨</p>
+  <button class="btn" onclick="show(2)">Yes, show me ♡</button>
+  <button class="btn alt" onclick="show('dog')">No</button>
+</div>
+</section>
+
+<section class="page" id="dog">
+<script>document.write(decorations())</script>
+<div class="card">
+  <div class="puppy">🐶</div>
+  <div class="heartrow">♡ ♡ ♡</div>
+  <h2>Hmph... 🥺</h2>
+  <p>You really clicked no?</p>
+  <p>Okay... this little puppy is politely asking you to try again. 🎀</p>
+  <button class="btn" onclick="show(1)">Okay, yes ♡</button>
+</div>
+</section>
+
+<section class="page" id="p2">
+<script>document.write(decorations())</script>
+<div class="card">
+  <div class="icon">🎂</div>
+  <h1>Let's Start</h1>
+  <p>Before the birthday message...</p>
+  <p>you have one very important job.</p>
+  <button class="btn" onclick="blow()">Blow the candles 🕯️</button>
+  <div class="cakeStage">
+    <div class="cake" id="cake">
+      <div class="candle c1"><span class="flame">🔥</span></div>
+      <div class="candle c2"><span class="flame">🔥</span></div>
+      <div class="candle c3"><span class="flame">🔥</span></div>
+      <div class="icing"></div><div class="layer top"></div><div class="layer base"></div>
+    </div>
+  </div>
+  <button class="btn" onclick="show(3)">Next ✨</button>
+</div>
+</section>
+
+<section class="page" id="p3">
+<script>document.write(decorations())</script>
+<div class="card">
+  <div class="icon">🍰</div>
+  <h1>Now, Cut the Cake</h1>
+  <p>Carefully... this is a very important birthday ceremony. 🌷</p>
+  <button class="btn" onclick="slice()">Cut the cake ♡</button>
+  <div id="sliceText" style="display:none;margin-top:12px">A perfect slice for Amaira. ✨</div>
+  <button class="btn" onclick="show(4)">Continue →</button>
+</div>
+</section>
+
+<section class="page" id="p4">
+<script>document.write(decorations())</script>
+<div class="card">
+  <div class="icon">💌</div>
+  <h1>A Little Note</h1>
+  <div class="note">
+    <div class="noteTitle">For Amaira 🌷</div>
+    <p>Hope your birthday is full of happy moments, good food, lovely surprises and people who make you smile.</p>
+    <p>You're a genuinely nice friend, and I'm glad we became friends. I hope this year brings you lots of happiness and plenty of memories worth keeping. ✨</p>
+    <p style="text-align:center"><b>Keep smiling and have the sweetest birthday. 🥰</b></p>
+  </div>
+  <button class="btn" onclick="show(5)">One more surprise →</button>
+</div>
+</section>
+
+<section class="page" id="p5">
+<script>document.write(decorations())</script>
+<div class="card">
+  <div class="icon">🌸</div>
+  <h1>One Last Little Thing</h1>
+  <p>Pick one:</p>
+  <div class="choice">
+    <button class="btn" onclick="reveal('sweet')">A sweet wish 🌷</button>
+    <button class="btn" onclick="reveal('star')">A little star ✨</button>
+  </div>
+  <div id="reveal" style="display:none;margin-top:16px"></div>
+  <button class="btn alt" onclick="show(6)">Final page ♡</button>
+</div>
+</section>
+
+<section class="page" id="p6">
+<script>document.write(decorations())</script>
+<div class="card">
+  <div class="finalHeart">🥰</div>
+  <h1>Happy Birthday, Madam Ji</h1>
+  <p>May your day be as lovely as all the little moments that make you smile. 🌷</p>
+  <p><b>Have a beautiful birthday and an even better year ahead. ✨</b></p>
+  <button class="btn" onclick="show(1)">Start again ♡</button>
+</div>
+</section>
+
+<script>
+function show(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const id=n==='dog'?'dog':'p'+n;
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function blow(){
+  document.getElementById('cake').classList.add('off');
+}
+function slice(){
+  document.getElementById('sliceText').style.display='block';
+}
+function reveal(type){
+  const r=document.getElementById('reveal');
+  r.style.display='block';
+  r.innerHTML=type==='sweet'
+    ? '🌷 <b>Little wish:</b><br>May you always have reasons to smile, people who genuinely care about you, and days that feel a little extra special. 🥰'
+    : '✨ <b>Your little star:</b><br>Keep being your bright, kind and wonderfully chaotic self. The world needs more good vibes like yours. 🌸';
+}
+</script>
+</body>
+</html>
